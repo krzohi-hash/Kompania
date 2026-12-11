@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LegionSource>$(MSBuildThisFileDirectory)..\..\amiga-dotnet-legion-main\src\AmigaNet.Legion</LegionSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(LegionSource)\AmigaNet.Types\**\*.cs;$(LegionSource)\AmigaNet.IO\**\*.cs;$(LegionSource)\AmigaNet.Amos\**\*.cs;$(LegionSource)\AmigaNet.Legion\**\*.cs;$(LegionSource)\SharpMod.Core\**\*.cs"
+             Exclude="$(LegionSource)\**\obj\**;$(LegionSource)\**\bin\**"
+             LinkBase="Legacy" />
+    <EmbeddedResource Include="$(LegionSource)\SharpMod.Core\Exceptions\SharpModExceptionResources.resx"
+                      LogicalName="SharpMod.Exceptions.SharpModExceptionResources.resources" />
+  </ItemGroup>
+</Project>

@@ -2,7 +2,7 @@
 
 ## Context
 
-The game is launched by `AmigaNet.Legion.DesktopApp`, a `net6.0` executable using `MonoGame.Framework.DesktopGL` 3.8.1.303. Its `LegionGame` implements `IGameEngine`, polls desktop mouse and keyboard state, and renders into a 640x520 backbuffer. The game logic calls `MouseClick` and `MouseKey` for both left- and right-button actions. `Program` resolves the original game data from a desktop filesystem path, while localized game data is copied to the output by the core project. Save files currently use the relative `archiwum` directory. There are no existing OpenSpec capability specs to extend.
+The game is launched by `AmigaNet.Legion.DesktopApp` (D:\krzohi\priv\Kompania\amiga-dotnet-legion-main\src\AmigaNet.Legion\AmigaNet.Legion.DesktopApp), a `net6.0` executable using `MonoGame.Framework.DesktopGL` 3.8.1.303. Its `LegionGame` implements `IGameEngine`, polls desktop mouse and keyboard state, and renders into a 640x520 backbuffer. The game logic calls `MouseClick` and `MouseKey` for both left- and right-button actions. `Program` resolves the original game data from a desktop filesystem path, while localized game data is copied to the output by the core project. Save files currently use the relative `archiwum` directory. There are no existing OpenSpec capability specs to extend.
 
 ## Goals / Non-Goals
 

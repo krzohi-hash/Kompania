@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kompania: build APK",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}\\src\\Kompania.Android\\Kompania.Android.csproj", "-c", "Debug"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Kompania: publish APK",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["publish", "${workspaceFolder}\\src\\Kompania.Android\\Kompania.Android.csproj", "-c", "Release"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Kompania: test Core",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "${workspaceFolder}\\tests\\Kompania.Core.Tests\\Kompania.Core.Tests.csproj"],
+      "problemMatcher": "$msCompile",
+      "group": "test"
+    },
+    {
+      "label": "Kompania: install emulator APK",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}\\src\\Kompania.Android\\Kompania.Android.csproj", "-t:Install", "-p:RuntimeIdentifier=android-x64"],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

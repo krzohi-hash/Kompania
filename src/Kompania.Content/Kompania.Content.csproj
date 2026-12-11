@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SourceRoot>$(MSBuildThisFileDirectory)..\..\amiga-dotnet-legion-main</SourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameAsset Include="$(SourceRoot)\original\legion\**\*"
+               Exclude="$(SourceRoot)\original\legion\Archiwum\**;$(SourceRoot)\original\legion\**\*.info;$(SourceRoot)\original\legion\**\*.Bak">
+      <ArchivePath>original/%(RecursiveDir)%(Filename)%(Extension)</ArchivePath>
+    </GameAsset>
+    <GameAsset Include="$(SourceRoot)\src\AmigaNet.Legion\AmigaNet.Legion\data\**\*">
+      <ArchivePath>data/%(RecursiveDir)%(Filename)%(Extension)</ArchivePath>
+    </GameAsset>
+    <None Include="Content.mgcb" />
+  </ItemGroup>
+  <Target Name="BuildGameData" BeforeTargets="BeforeBuild"
+          Inputs="@(GameAsset);$(MSBuildProjectFullPath)" Outputs="$(MSBuildProjectDirectory)\$(OutputPath)game-data.zip">
+    <Error Condition="!Exists('$(SourceRoot)\original\legion\mapa')" Text="Missing Legion assets. Restore amiga-dotnet-legion-main before building." />
+    <Error Condition="!Exists('$(SourceRoot)\src\AmigaNet.Legion\AmigaNet.Legion\data\pl\WCZYTAJ_BRON')" Text="Missing localized Legion data." />
+    <RemoveDir Directories="$(IntermediateOutputPath)game-data" />
+    <MakeDir Directories="$(IntermediateOutputPath)game-data;$(OutputPath)" />
+    <Copy SourceFiles="@(GameAsset)" DestinationFiles="@(GameAsset->'$(IntermediateOutputPath)game-data\%(ArchivePath)')" SkipUnchangedFiles="true" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)game-data" DestinationFile="$(MSBuildProjectDirectory)\$(OutputPath)game-data.zip" Overwrite="true" />
+  </Target>
+</Project>

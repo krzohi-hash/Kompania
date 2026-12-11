@@ -18,26 +18,30 @@ The Android application SHALL start the game using the required game data and lo
 - **THEN** the application reports a startup failure instead of presenting a playable but incomplete game
 
 ### Requirement: Android display preserves the game image in landscape
-The Android application SHALL lock play to landscape orientation and scale the game image to fit the available display while preserving its aspect ratio and keeping touch coordinates aligned with the rendered game area.
+The Android application SHALL lock play to landscape orientation and initially scale the game image to fit the available display while preserving its aspect ratio and keeping touch coordinates aligned with the rendered game area. Pinch zoom MAY magnify and crop the view.
 
 #### Scenario: Device display has a different aspect ratio
 - **WHEN** the game is displayed on a landscape device whose aspect ratio differs from the game image
 - **THEN** the full game image remains visible without distortion or cropping, and any unused display area does not receive game input
 
 ### Requirement: Touch gestures provide the game's mouse controls
-The Android application SHALL translate a single-finger touch into the existing left mouse-button interaction and a two-finger touch into the existing right mouse-button interaction, including accurate pointer coordinates and press/release state.
+The Android application SHALL translate a single-finger tap into a left click, a long press into a right click and held right-button state, and a one-finger drag into held right-button map scrolling. A two-finger pinch SHALL zoom the view without emitting a mouse click.
 
 #### Scenario: Single-finger tap
 - **WHEN** the user taps a point inside the displayed game image with one finger
 - **THEN** the game receives one left mouse click at the corresponding game coordinate
 
-#### Scenario: Two-finger tap
-- **WHEN** the user touches the displayed game image with two fingers
-- **THEN** the game receives one right mouse click at the corresponding game coordinate
+#### Scenario: Long press
+- **WHEN** the user holds one finger inside the game image for 500 ms without dragging
+- **THEN** the game receives one right click followed by a held right button until release
 
 #### Scenario: Touch is held or moved
-- **WHEN** the user keeps a supported touch gesture active or moves it across the displayed game image
-- **THEN** the game receives the corresponding held-button state and updated pointer coordinates until the gesture ends
+- **WHEN** the user drags one finger across the displayed game image
+- **THEN** the game receives a held right button and updated pointer coordinates until the gesture ends
+
+#### Scenario: Pinch zoom
+- **WHEN** the user pinches with two fingers
+- **THEN** the view zooms between 1x and 3x without generating a mouse click
 
 ### Requirement: Android saves persist in app storage
 The Android application SHALL store game saves in a writable location owned by the application and retain them across application restarts and device reboots.

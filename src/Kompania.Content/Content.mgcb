@@ -1,0 +1,8 @@
+# Legacy IFF/AMOS images, fonts and MOD audio are read by AmigaNet/SharpMod.
+# Do not convert them to XNB: the game needs palette indices and memory banks.
+# Add new MonoGame-native content below and opt into the builder task when used.
+/outputDir:bin/Android
+/intermediateDir:obj/Android
+/platform:Android
+/profile:Reach
+/compress:False

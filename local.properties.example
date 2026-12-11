@@ -1,0 +1,5 @@
+# Copy to local.properties; use forward slashes in Java properties paths.
+# Use your own SDK locations. This file is not read by dotnet itself.
+dotnet.path=C:/Users/YOUR_USER/.dotnet/kompania-sdk-8/dotnet.exe
+sdk.dir=C:/Users/YOUR_USER/AppData/Local/Android/Sdk
+java.home=C:/Program Files/Microsoft/jdk-17
